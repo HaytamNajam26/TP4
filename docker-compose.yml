@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # Base de données MySQL
+  mysql:
+    image: mysql:8.0
+    container_name: hibernate_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: hibernate_db
+      MYSQL_USER: hibernate_user
+      MYSQL_PASSWORD: hibernate_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - hibernate_network
+
+  # Application Java avec Maven
+  app:
+    build: .
+    container_name: hibernate_app
+    depends_on:
+      - mysql
+    environment:
+      - MYSQL_HOST=mysql
+      - MYSQL_PORT=3306
+      - MYSQL_DATABASE=hibernate_db
+      - MYSQL_USER=hibernate_user
+      - MYSQL_PASSWORD=hibernate_pass
+    networks:
+      - hibernate_network
+    volumes:
+      - .:/app
+    command: ["mvn", "test"]
+
+volumes:
+  mysql_data:
+
+networks:
+  hibernate_network:
+    driver: bridge
+

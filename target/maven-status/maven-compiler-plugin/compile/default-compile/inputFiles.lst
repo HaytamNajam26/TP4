@@ -1,0 +1,7 @@
+/app/src/main/java/services/MachineService.java
+/app/src/main/java/entities/Salle.java
+/app/src/main/java/services/SalleService.java
+/app/src/main/java/test/Test.java
+/app/src/main/java/entities/Machine.java
+/app/src/main/java/dao/IDao.java
+/app/src/main/java/util/HibernateUtil.java

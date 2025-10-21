@@ -1,0 +1,9 @@
+# Fichiers et dossiers à ignorer lors de la construction Docker
+target/
+.git/
+.gitignore
+README.md
+*.md
+.DS_Store
+Thumbs.db
+
